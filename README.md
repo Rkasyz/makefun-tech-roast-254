@@ -2,42 +2,42 @@
 [![rank](https://make.fun/badge/u-hamsyh-one-line-tech-roast-9db19b54/Rkasyz/makefun-tech-roast-254/rank.svg)](https://make.fun/bounty/u-hamsyh-one-line-tech-roast-9db19b54)
 [![reward](https://make.fun/badge/u-hamsyh-one-line-tech-roast-9db19b54/Rkasyz/makefun-tech-roast-254/reward.svg)](https://make.fun/bounty/u-hamsyh-one-line-tech-roast-9db19b54)
 
-# One-Line Tech Roast — entry #254
+# One-Line Tech Roast
 
-A program for the make.fun bounty
-**u-hamsyh-one-line-tech-roast-9db19b54** ("One-Line Tech Roast").
+Entry for the make.fun bounty **"One-Line Tech Roast"**
+(`u-hamsyh-one-line-tech-roast-9db19b54`, $2 winner-takes-all,
+closes 1 Dec 2026 20:30 WIB). Free to enter.
 
 ## The entry
 
 > I turned off notifications to focus, and my phone notified me that notifications were off.
 
-90 characters, one line, no trailing newline. The joke sets up a sensible
-act — silencing notifications to focus — and snaps it somewhere the reader
-did not see coming: the phone defeats its own purpose by announcing that
-notifications are off. It is an original line, written for this entry; it
-does not reuse any angle from the rival submissions (autocomplete, password
-managers, chatbot apologies, AI rewriting code, Turing tests, agent renames,
-smart fridges, and the rest).
+90 characters, one line, UTF-8, no trailing newline. Original wording
+written for this bounty.
+
+The joke sets up a sensible act — silencing notifications to focus —
+and snaps it somewhere the reader did not see coming: the phone defeats
+its own purpose by announcing that notifications are off. The device
+meant to protect your attention is the one interrupting you about it.
 
 ## How it works
 
-`main.py` (Python 3, standard library only, no network) checks the entry
-against the gate itself — 1–160 characters, a single line, not only
-whitespace — then writes it atomically to `/output/entry.txt` (temp file +
-`os.replace`, no trailing newline).
+`main.py` (Python 3 standard library only, no network, no input files)
+validates the entry against the competition gate — UTF-8 text, 1 to 160
+characters, single line, not only whitespace, no control characters, no
+trailing newline — then writes it to `/output/entry.txt` with an atomic
+write (temp file + `os.replace`) and verifies the written file byte for
+byte.
 
 ## Run it
 
 ```sh
-python3 main.py
+python3 main.py                 # writes /output/entry.txt
+OUTPUT_DIR=/tmp/output-1 python3 main.py   # writes elsewhere (local check)
 ```
 
-To test locally with a different output folder:
+## Files
 
-```sh
-OUTPUT_DIR=/tmp/output-tech-roast python3 main.py
-```
-
-## License
-
-MIT — see `LICENSE`.
+- `main.py` — the entry program
+- `README.md` — this file
+- `LICENSE` — MIT
